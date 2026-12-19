@@ -5,7 +5,7 @@
 <title>Three Minute Competition · Muktamar IMSA–MISG 2026</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f8fc;color:#343678;font-family:Arial,sans-serif;display:grid;grid-template-rows:19% 62% 19%;height:100dvh;text-align:center;place-items:center;transition:background .35s,color .35s}
+body{margin:0;--surface:#590b22;--accent:#ff8694;background:var(--surface);color:#fffafa;font-family:Arial,sans-serif;display:grid;grid-template-rows:19% 62% 19%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
 header,nav,button{display:flex;align-items:center;justify-content:center;gap:1.5vmin}
 header{font-size:min(3.2vmin,4vw);font-weight:bold}
 img{height:10vmin}
@@ -13,20 +13,19 @@ main{width:min(90vw,147vh)}
 h1{margin:0;font:700 min(4.8vw,5.8vh) Georgia,serif}
 #clock{font:bold min(34vw,54vh)/1.08 Arial;letter-spacing:-.04em;padding-right:.04em;font-variant-numeric:tabular-nums}
 #track{display:flex;gap:.6vw;margin:2vmin 3% 0}
-i{flex:1;height:1.8vmin;background:#34367820;border-radius:2vw;overflow:hidden}
-i:before{content:"";display:block;background:var(--accent,#4149a4);height:100%;width:var(--fill,100%)}
-button{background:transparent;border:1px solid #34367844;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
-button:hover{background:#34367812}
-#toggle{background:#393e94;color:white;min-width:7em}
+i{flex:1;height:1.8vmin;background:#fff0f02e;border-radius:2vw;overflow:hidden}
+i:before{content:"";display:block;background:var(--accent);height:100%;width:var(--fill,100%)}
+button{background:transparent;border:1px solid #ffd3d599;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
+button:hover{background:#fff0f025}
+#toggle{background:#fff5f5;color:#830d26;min-width:7em}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+#toggle:hover{background:#ffd3d9}
 svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav{transition:opacity .3s}
 .quiet{cursor:none}
 .quiet nav:not(:focus-within){opacity:0}
-.warn{--accent:#942d00;background:#ffbd38;color:#481900}
-body.urgent{--accent:white;background:#ac0c29;color:white}
-.urgent i{background:#ffffff50}
-.urgent button{border-color:white}
-.urgent #toggle{background:white;color:#950c24}
+.warn{--surface:#960e29;--accent:#ffd4d9}
+.urgent{--surface:#ca0929;--accent:#fffafa}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 
 @media(max-width:500px){button{padding:.8em}}
@@ -59,12 +58,11 @@ function tone(hz,length,delay=0){
   osc.start(t);osc.stop(t+length)
 }
 const playing=new Set()
-let pulse,zoom
+let pulse
 function silence(){
   for(const osc of playing)osc.stop()
   playing.clear()
   pulse?.cancel()
-  zoom?.cancel()
 }
 function thump(delay,volume,pitch){
   if(!enabled || !audio)return
@@ -91,24 +89,19 @@ function cue(s){
   const gap=.29-.019*level, strength=.27+.046*level
   const count=final?(s<=5?2:1):2+Math.floor(level/2)
   const period=final?(s<=5?.5:.89):1.04-.105*level
-  const color=final?'#71001c':['#86ccff','#46ddd3','#ffe052','#ffad30','#ff8844'][level]
-  const base=final?'#ac0c29':s===30?'#ffbd38':'#f7f8fc'
   for(let i=0;i<count;i++){
     thump(i*period,strength,155)
     thump(i*period+gap,strength*.78,185)
   }
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  // Keep the digits steady. Only the progress strip follows the heartbeat.
   const times=[0,.065,gap-.025,gap+.055,period*.86,period]
   const weights=[0,1,.35,.85,0,0]
-  const options={duration:period*1000,iterations:count,easing:'linear'}
-  const frames=times.map((time,i)=>({
+  pulse=$('track').animate(times.map((time,i)=>({
     offset:time/period,
-    backgroundColor:'color-mix(in srgb, '+color+' '+weights[i]*100+'%, '+base+')'
-  }))
-  pulse=body.animate(reduced?[{backgroundColor:color},{backgroundColor:color}]:frames,options)
-  if(!reduced)zoom=$('clock').animate(times.map((time,i)=>({
-    offset:time/period,transform:'scale('+(1+weights[i]*(.035+level*.005))+')'
-  })),options)
+    transform:'scaleY('+(1+weights[i]*(.18+level*.025))+')',
+    filter:'brightness('+(1+weights[i]*.35)+')'
+  })),{duration:period*1000,iterations:count})
 }
 function controls(){
   clearTimeout(hide)
