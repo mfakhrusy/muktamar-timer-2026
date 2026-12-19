@@ -40,13 +40,13 @@ body.urgent{--accent:white;background:#ac0c29;color:white}
 <nav>
 <button id="toggle" title="Start or pause (Space)"></button>
 <button id="reset" title="Reset (R)"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset</button>
-<button id="sound" title="Mute (M)" aria-label="Sound" aria-pressed="true"></button>
+<button id="sound" title="Unmute (M)" aria-label="Sound" aria-pressed="false"></button>
 <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </nav>
 <script>
 const $=id=>document.getElementById(id)
 const body=document.body, heading=document.querySelector('h1'), title=heading.textContent
-let remaining=180000, deadline=0, last=180, audio, enabled=true, hide, frame
+let remaining=180000, deadline=0, last=180, audio, enabled=false, hide, frame
 function tone(hz,length,delay=0){
   if(!audio || !enabled)return
   const t=audio.currentTime+delay, osc=audio.createOscillator(), gain=audio.createGain()
