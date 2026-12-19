@@ -1,0 +1,8 @@
+{
+  "name": "muktamar-timer-2026",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "routes": [{"pattern":"timer.fahru.me","custom_domain":true}],
+  "build": {"command":"mkdir -p dist && cp index.html dist/"},
+  "assets": {"directory":"./dist"}
+}
