@@ -22,6 +22,13 @@ button:focus-visible{outline:3px solid #a40e26;outline-offset:4px}
 #toggle:hover{background:#81091d}
 svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-aspect-ratio:1/1){#clock{transform:scaleY(1.1)}}
+.finished h1{font-size:min(18vw,34dvh);white-space:nowrap}
+.finished #clock{font-size:min(12vw,16dvh);transform:none;color:#a40e26}
+.finished #track{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .finished h1,.finished #clock{transition:font-size .75s cubic-bezier(.22,.7,.22,1),transform .75s ease}
+  .finished #track{transition:opacity .25s}
+}
 nav{transition:opacity .3s}
 .quiet{cursor:none}
 .quiet nav:not(:focus-within){opacity:0}
@@ -137,6 +144,7 @@ function paint(){
   }
   body.classList.toggle('warn',s<=30 && s>10)
   body.classList.toggle('urgent',s<=10)
+  body.classList.toggle('finished',s===0)
   heading.textContent=!s?'Time’s up!':!deadline && remaining<180000?'Paused':s<=10?'Final countdown':title
   updateProgress(s)
 }
