@@ -5,14 +5,14 @@
 <title>Three Minute Thesis Competition · Muktamar IMSA–MISG 2026</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;--ink:#a40e26;--accent:#c61430;background:white;color:var(--ink);font-family:Arial,sans-serif;display:grid;grid-template-rows:19% 62% 19%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
+body{margin:0;--ink:#a40e26;--accent:#c61430;background:white;color:var(--ink);font-family:Arial,sans-serif;display:grid;grid-template-rows:11% 76% 13%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
 header,nav,button{display:flex;align-items:center;justify-content:center;gap:1.5vmin}
 header{font-size:min(3.2vmin,4vw);font-weight:bold}
-img{height:10vmin}
-main{width:min(90vw,147vh)}
-h1{margin:0;font:700 min(4.8vw,5.8vh) Georgia,serif}
-#clock{font:bold min(34vw,54vh)/1.08 Arial;display:grid;grid-template-columns:.54em .54em .28em .54em .54em;justify-content:center;font-variant-numeric:tabular-nums}
-#track{display:flex;gap:.6vw;margin:2vmin 3% 0}
+img{height:8vmin}
+main{width:min(98vw,206dvh)}
+h1{margin:0;font:700 min(4.8vw,4.8dvh) Georgia,serif}
+#clock{font:bold min(40vw,77dvh)/.86 Arial;display:grid;grid-template-columns:.54em .54em .28em .54em .54em;justify-content:center;font-variant-numeric:tabular-nums}
+#track{display:flex;gap:.6vw;margin:0 2%}
 i{flex:1;height:1.8vmin;background:#f7dce1;border-radius:2vw;overflow:hidden}
 i:before{content:"";display:block;background:var(--accent);height:100%;width:var(--fill,100%)}
 button{background:transparent;border:1px solid #c04b5d;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
@@ -21,6 +21,7 @@ button:hover{background:#ffedf0}
 button:focus-visible{outline:3px solid #a40e26;outline-offset:4px}
 #toggle:hover{background:#81091d}
 svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-aspect-ratio:1/1){#clock{transform:scaleY(1.1)}}
 nav{transition:opacity .3s}
 .quiet{cursor:none}
 .quiet nav:not(:focus-within){opacity:0}
