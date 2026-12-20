@@ -5,7 +5,7 @@
 <title>Three Minute Competition · Muktamar IMSA–MISG 2026</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;--surface:#590b22;--accent:#ff8694;background:var(--surface);color:#fffafa;font-family:Arial,sans-serif;display:grid;grid-template-rows:19% 62% 19%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
+body{margin:0;--ink:#a40e26;--accent:#c61430;background:white;color:var(--ink);font-family:Arial,sans-serif;display:grid;grid-template-rows:19% 62% 19%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
 header,nav,button{display:flex;align-items:center;justify-content:center;gap:1.5vmin}
 header{font-size:min(3.2vmin,4vw);font-weight:bold}
 img{height:10vmin}
@@ -13,19 +13,19 @@ main{width:min(90vw,147vh)}
 h1{margin:0;font:700 min(4.8vw,5.8vh) Georgia,serif}
 #clock{font:bold min(34vw,54vh)/1.08 Arial;display:grid;grid-template-columns:.54em .54em .28em .54em .54em;justify-content:center;font-variant-numeric:tabular-nums}
 #track{display:flex;gap:.6vw;margin:2vmin 3% 0}
-i{flex:1;height:1.8vmin;background:#fff0f02e;border-radius:2vw;overflow:hidden}
+i{flex:1;height:1.8vmin;background:#f7dce1;border-radius:2vw;overflow:hidden}
 i:before{content:"";display:block;background:var(--accent);height:100%;width:var(--fill,100%)}
-button{background:transparent;border:1px solid #ffd3d599;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
-button:hover{background:#fff0f025}
-#toggle{background:#fff5f5;color:#830d26;min-width:7em}
-button:focus-visible{outline:3px solid white;outline-offset:4px}
-#toggle:hover{background:#ffd3d9}
+button{background:transparent;border:1px solid #c04b5d;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
+button:hover{background:#ffedf0}
+#toggle{background:var(--ink);color:white;min-width:7em}
+button:focus-visible{outline:3px solid #a40e26;outline-offset:4px}
+#toggle:hover{background:#81091d}
 svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav{transition:opacity .3s}
 .quiet{cursor:none}
 .quiet nav:not(:focus-within){opacity:0}
-.warn{--surface:#960e29;--accent:#ffd4d9}
-.urgent{--surface:#ca0929;--accent:#fffafa}
+.warn{--ink:#bd0820;--accent:#da1028}
+.urgent{--ink:#d00012;--accent:#ec071c}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 
 @media(max-width:500px){button{padding:.8em}}
