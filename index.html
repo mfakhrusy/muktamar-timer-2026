@@ -189,6 +189,11 @@ onkeydown=e=>{
   const id={' ':'toggle',r:'reset',m:'sound',f:'full'}[e.key.toLowerCase()]
   if(id){e.preventDefault();if(!e.repeat)$(id).click()}
 }
+// Some browsers bypass user-select for Select All.
+document.addEventListener('selectionchange',()=>{
+  const selection=document.getSelection()
+  if(selection && !selection.isCollapsed)selection.removeAllRanges()
+})
 onpointermove=controls
 onpointerdown=controls
 speaker();button()
