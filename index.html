@@ -13,8 +13,8 @@ main{width:min(98vw,206dvh)}
 h1{margin:0;font:700 min(4.8vw,4.8dvh) Georgia,serif}
 #clock{font:bold min(40vw,77dvh)/.86 Arial;display:grid;grid-template-columns:.54em .54em .28em .54em .54em;justify-content:center;font-variant-numeric:tabular-nums}
 #track{display:flex;gap:.6vw;margin:0 2%}
-i{flex:1;height:1.8vmin;background:#f7dce1;border-radius:2vw;overflow:hidden}
-i:before{content:"";display:block;background:var(--accent);height:100%;width:var(--fill,100%)}
+i{height:3.6vmin;background:#f7dce1;border-radius:2vw;overflow:hidden}
+i:before{margin-left:auto;content:"";display:block;background:var(--accent);height:100%;width:var(--fill,100%)}
 button{background:transparent;border:1px solid #c04b5d;border-radius:5em;color:inherit;font:bold clamp(13px,2.5vmin,26px) Arial;padding:.75em 1.15em;cursor:pointer}
 button:hover{background:#ffedf0}
 #toggle{background:var(--ink);color:white;min-width:7em}
@@ -35,7 +35,7 @@ nav{transition:opacity .3s}
 <main>
 <h1>Three Minute Thesis Competition</h1>
 <div id="clock" role="timer" aria-label="03:00"><span>0</span><span>3</span><span>:</span><span>0</span><span>0</span></div>
-<div id="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="track" aria-hidden="true"></div>
 </main>
 <nav>
 <button id="toggle" title="Start or pause (Space)"></button>
@@ -109,6 +109,21 @@ function controls(){
   body.classList.remove('quiet')
   if(deadline)hide=setTimeout(()=>body.classList.add('quiet'),1800)
 }
+// Elapsed milestones at 2:00, 2:30, 2:50 and 3:00.
+const segments=[120,30,20,10].map(seconds=>{
+  const bar=document.createElement('i')
+  bar.style.flex=String(seconds)
+  $('track').append(bar)
+  return {bar,seconds}
+})
+function updateProgress(left){
+  let elapsed=180-left
+  for(const {bar,seconds} of segments){
+    const fraction=Math.max(0,Math.min(1,1-elapsed/seconds))
+    bar.style.setProperty('--fill',fraction*100+'%')
+    elapsed-=seconds
+  }
+}
 function paint(){
   const s=Math.ceil(remaining/1000)
   if(s<last && (s%30===0 || s<=10))cue(s)
@@ -123,7 +138,7 @@ function paint(){
   body.classList.toggle('warn',s<=30 && s>10)
   body.classList.toggle('urgent',s<=10)
   heading.textContent=!s?'Time’s up!':!deadline && remaining<180000?'Paused':s<=10?'Final countdown':title
-  Array.from($('track').children).forEach((bar,i)=>bar.style.setProperty('--fill',Math.min(100,Math.max(0,(remaining-i*30000)/300))+'%'))
+  updateProgress(s)
 }
 function button(){
   $('toggle').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="'+(deadline?'M6 4h4v16H6zM15 4h4v16h-4z':'M6 4l14 8-14 8z')+'"/></svg>'+(deadline?'Pause':!remaining?'Restart':remaining<180000?'Resume':'Start')
