@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three Minute Thesis Competition · Muktamar IMSA–MISG 2026</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+header,main{pointer-events:none}
 body{margin:0;--ink:#a40e26;--accent:#c61430;background:white;color:var(--ink);font-family:Arial,sans-serif;display:grid;grid-template-rows:11% 76% 13%;height:100dvh;text-align:center;place-items:center;transition:background .8s,color .8s}
 header,nav,button{display:flex;align-items:center;justify-content:center;gap:1.5vmin}
 header{font-size:min(3.2vmin,4vw);font-weight:bold}
@@ -29,7 +30,7 @@ svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stro
   .finished h1,.finished #clock{transition:font-size .75s cubic-bezier(.22,.7,.22,1),transform .75s ease}
   .finished #track{transition:opacity .25s}
 }
-nav{transition:opacity .3s}
+nav{position:relative;z-index:1;transition:opacity .3s}
 .quiet{cursor:none}
 .quiet nav:not(:focus-within){opacity:0}
 .warn{--ink:#bd0820;--accent:#da1028}
