@@ -154,9 +154,34 @@ function button(){
   $('toggle').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="'+(deadline?'M6 4h4v16H6zM15 4h4v16h-4z':'M6 4l14 8-14 8z')+'"/></svg>'+(deadline?'Pause':!remaining?'Restart':remaining<180000?'Resume':'Start')
   controls()
 }
+// sessionStorage isolates simultaneous rounds in separate tabs.
+const roundKey='muktamar-round-v1'
+function saveRound(){
+  try{
+    if(!deadline && remaining===180000)sessionStorage.removeItem(roundKey)
+    else sessionStorage.setItem(roundKey,JSON.stringify({
+      remaining, endsAt:deadline ? Date.now()+remaining : null
+    }))
+  }catch{} // Storage may be disabled. Keep the live timer usable.
+}
+function restoreRound(){
+  try{
+    const round=JSON.parse(sessionStorage.getItem(roundKey))
+    if(!round || !Number.isFinite(round.remaining) || round.remaining<0 || round.remaining>180000)return
+    remaining=round.remaining
+    if(Number.isFinite(round.endsAt)){
+      remaining=Math.max(0,Math.min(remaining,round.endsAt-Date.now()))
+      if(remaining){
+        deadline=performance.now()+remaining
+        frame=requestAnimationFrame(tick)
+      }else saveRound()
+    }
+    last=Math.ceil(remaining/1000)
+  }catch{}
+}
 function tick(){
   remaining=Math.max(0,deadline-performance.now())
-  if(!remaining){deadline=0;button()}
+  if(!remaining){deadline=0;saveRound();button()}
   if(Math.ceil(remaining/1000)!==last)paint()
   if(deadline)frame=requestAnimationFrame(tick)
 }
@@ -173,10 +198,10 @@ $('toggle').onclick=()=>{
     deadline=performance.now()+remaining
     frame=requestAnimationFrame(tick)
   }
-  paint();button()
+  saveRound();paint();button()
 }
 $('reset').onclick=()=>{
-  silence();cancelAnimationFrame(frame);deadline=0;remaining=180000;paint();button()
+  silence();cancelAnimationFrame(frame);deadline=0;remaining=180000;saveRound();paint();button()
 }
 function speaker(){
   $('sound').ariaPressed=String(enabled)
@@ -197,6 +222,10 @@ document.addEventListener('selectionchange',()=>{
 })
 onpointermove=controls
 onpointerdown=controls
-speaker();button()
+restoreRound()
+speaker();paint();button()
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js').catch(error=>console.warn('Offline setup failed',error))
+}
 </script>
 </html>
